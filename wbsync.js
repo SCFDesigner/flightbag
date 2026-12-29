@@ -179,7 +179,7 @@
         .catch(err => { console.error(err); saveLocalOnly(record); status('Saved on this device — will sync when online.', 'info'); });
     } else {
       saveLocalOnly(record);
-      status('Saved on this device (cloud not connected).', 'info');
+      status(NO_SYNC ? 'Flight saved on this device.' : 'Saved on this device (cloud not connected).', NO_SYNC ? 'success' : 'info');
     }
   };
 
@@ -233,9 +233,19 @@
     }, 1500);
   }
 
+  // The shared class copy (flightstuff) never talks to the cloud: every visitor would otherwise read and
+  // overwrite the same flight list. Flights there are saved on the visitor's own device only.
+  const NO_SYNC = /flightstuff/i.test(location.hostname + location.pathname);
+
   function init() {
     // Instant render from cache (works offline / before cloud responds)
     renderList(loadCachedList());
+
+    if (NO_SYNC) {
+      console.log('[wbsync] class copy: cloud sync off, flights stay on this device');
+      setSync('wait', 'Saved on this device');
+      return;
+    }
 
     if (typeof firebase === 'undefined') {
       setSync('off', 'Offline');

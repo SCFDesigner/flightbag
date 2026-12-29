@@ -1444,6 +1444,8 @@ function mergeRemote(r) {
   return changed;
 }
 function initSync() {
+  // The shared class copy (flightstuff) never syncs.
+  if (/flightstuff/i.test(location.hostname + location.pathname)) { console.log('[sync] class copy: cloud sync off'); setSync('ok', 'this device only', 'Sync is off on this copy'); syncReady = true; return; }
   if (typeof firebase === 'undefined') { setSync('err', 'offline', 'Firebase script did not load — this device only'); syncReady = true; return; }
   try {
     firebase.initializeApp({ apiKey: "AIzaSyCJNQslFf0_mGwRHFyx1aqtnfdgAk2tfao", authDomain: "weight-and-balance-d5044.firebaseapp.com", databaseURL: "https://weight-and-balance-d5044-default-rtdb.firebaseio.com", projectId: "weight-and-balance-d5044" });

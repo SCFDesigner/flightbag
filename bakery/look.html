@@ -210,7 +210,8 @@ function copyCss() { navigator.clipboard.writeText($('#css-out').value).then(() 
 
 /* ---------- cloud: bakery/look ---------- */
 let db = null;
-try { firebase.initializeApp({ apiKey: "AIzaSyCJNQslFf0_mGwRHFyx1aqtnfdgAk2tfao", authDomain: "weight-and-balance-d5044.firebaseapp.com", databaseURL: "https://weight-and-balance-d5044-default-rtdb.firebaseio.com", projectId: "weight-and-balance-d5044" }); db = firebase.database(); } catch (e) { console.warn('[look] firebase', e); }
+// The shared class copy (flightstuff) never syncs.
+if (!/flightstuff/i.test(location.hostname + location.pathname)) try { firebase.initializeApp({ apiKey: "AIzaSyCJNQslFf0_mGwRHFyx1aqtnfdgAk2tfao", authDomain: "weight-and-balance-d5044.firebaseapp.com", databaseURL: "https://weight-and-balance-d5044-default-rtdb.firebaseio.com", projectId: "weight-and-balance-d5044" }); db = firebase.database(); } catch (e) { console.warn('[look] firebase', e); }
 function saveCloud() { if (!db) { status('No cloud connection'); return; } db.ref('bakery/look').set({ values: values(), savedAt: Date.now(), ua: navigator.userAgent.slice(0, 60) }).then(() => status('Saved to cloud ' + new Date().toLocaleTimeString())).catch(e => status('Save failed: ' + (e.code || e.message))); }
 function loadCloud() { if (!db) { status('No cloud connection'); return; } db.ref('bakery/look').once('value').then(s => { const r = s.val(); if (!r || !r.values) { status('Nothing saved yet'); return; } usePreset.__tmp = r.values; Object.keys(r.values).forEach(k => { if (P[k]) { P[k].v = r.values[k]; const i = $('#in-' + k); if (i) i.value = r.values[k]; const vv = $('#v-' + k); if (vv) vv.textContent = r.values[k]; } }); applySkin(); status('Loaded look saved ' + new Date(r.savedAt).toLocaleString()); }).catch(e => status('Load failed: ' + (e.code || e.message))); }
 
