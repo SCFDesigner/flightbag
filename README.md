@@ -16,7 +16,7 @@ An interactive weight and balance tool for the C-152, C-172, P2006T, and custom 
 - Visual envelope plot, performance numbers, and live METAR weather
 - Recent Flights sync across devices (Firebase, `wbsync.js`)
 
-### FAA Written Exam Prep (`written-exams.html`)
+### FAA Written Exam Prep (`written-exams.html`, kept on Collin's computer only, not in this repo)
 Full knowledge-test question banks with a course picker on load:
 - **FIA** — Flight Instructor Airplane, 713 questions across 7 categories, 145 of them with figures
 - **FOI** — Fundamentals of Instructing, 400 questions across 6 categories
