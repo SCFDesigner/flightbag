@@ -4595,6 +4595,19 @@
         updateTimes();
         setInterval(updateTimes, 1000);
 
+        // Basic Empty Weight moment: the entered value, else weight × arm.
+        // A blank Moment box must not count as 0: that drops the empty airplane out of the CG and gives a wrong answer.
+        function basicEmptyMomentValue() {
+            const val = id => { const f = document.getElementById(id); return f && f.value !== '' ? parseFloat(f.value) : NaN; };
+            const entered = val('moment');
+            if (!isNaN(entered)) return entered;
+            const w = val('weight'), a = val('arm');
+            if (isNaN(w) || isNaN(a)) return 0;
+            const computed = Math.round(w * a * 10) / 10;
+            console.log('Basic Empty Moment blank: using weight × arm =', computed);
+            return computed;
+        }
+
         // Function to update weight & balance calculations
         function updateWeightBalanceCalculations() {
             const aircraftType = document.getElementById('aircraftType').value;
@@ -4602,7 +4615,9 @@
             // Update Basic Empty Weight from left panel inputs (regardless of aircraft type)
             const weight = parseFloat(document.getElementById('weight').value) || 0;
             const arm = parseFloat(document.getElementById('arm').value) || 0;
-            const moment = parseFloat(document.getElementById('moment').value) || 0;
+            const moment = basicEmptyMomentValue();
+            // Show the computed moment in the empty box so it is clear what is being used
+            ['moment', 'moment-mobile'].forEach(id => { const f = document.getElementById(id); if (f) f.placeholder = (f.value === '' && moment) ? String(moment) : ''; });
             
             const basicEmptyWeightCell = document.querySelector('.data-table tbody tr:nth-child(1) td:nth-child(2)');
             const basicEmptyArmCell = document.querySelector('.data-table tbody tr:nth-child(1) td:nth-child(3)');
@@ -4735,7 +4750,7 @@
             setTimeout(() => {
                 // Calculate Zero Fuel Weight moment (sum of Basic Empty Weight + Front Seats + Baggage moments)
                 // Use the moment from left panel input (flight school data) for Basic Empty Weight
-                const basicEmptyMoment = parseFloat(document.getElementById('moment').value) || 0;
+                const basicEmptyMoment = basicEmptyMomentValue();
                 const frontSeatMoment = parseFloat(document.querySelector('.data-table tbody tr:nth-child(2) td:nth-child(4)').textContent) || 0;
                 const rearSeatMoment = parseFloat(document.querySelector('.data-table tbody tr:nth-child(3) td:nth-child(4)').textContent) || 0;
                 const baggage1Moment = parseFloat(document.querySelector('.data-table tbody tr:nth-child(4) td:nth-child(4)').textContent) || 0;
