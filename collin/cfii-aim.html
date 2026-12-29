@@ -95,7 +95,7 @@ mark { background: color-mix(in srgb, var(--fb-accent) 35%, transparent); color:
 
 <div id="app">
   <div class="top">
-    <a class="fb-home" href="cfii-oral.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>CFII Oral deck</a>
+    <a class="fb-home" href="cfii-oral.html" data-local-only><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>CFII Oral deck</a>
     <h1>AIM Augmentation</h1>
     <span class="sp"></span>
     <a class="fb-home" href="./"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Collin</a>
@@ -266,6 +266,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('cfii-oral-sw.js').catch(err => console.warn('[cfii-aim] sw', err));
 }
 })();
+</script>
+<script>
+/* Pages kept on Collin's computer only (the Backseat Pilot material is not on GitHub): hide their links where the page is missing. */
+document.querySelectorAll('a[data-local-only]').forEach(a => {
+  fetch(a.href, { method: 'HEAD' }).then(r => { if (!r.ok) { a.style.display = 'none'; console.log('[local-only] hidden:', a.getAttribute('href')); } }).catch(() => {});
+});
 </script>
 </body>
 </html>

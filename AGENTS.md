@@ -59,3 +59,7 @@ Never estimate, approximate, or invent values. If a number is in this tool, it h
 
 ## Look tuning
 - Add `?tune` to any Flight Bag page URL → sliders for the page light and glass readouts (theme/flightbag-theme.js `TUNE`). Saved per browser in localStorage `fbLookTune` (diff vs `DEFAULTS`); "Copy values" gives JSON to bake into `DEFAULTS`. Glass = `.fb-glass` or `window.FB_GLASS` selector: `--fb-glare` (radial at the lamp) + `--fb-sheen` (per-element edge facing the lamp, fading with distance).
+
+
+## Backseat Pilot material is local only (2026-12-29)
+`cfi/` (CFI Binder) and `collin/cfii-oral.html` + `collin/cfii-oral-data.js` are built from purchased Backseat Pilot files. They are gitignored and live on this computer only. Never re-add or push them. Links to them carry `data-local-only` and hide themselves where the page is missing. The public `flightstuff` repo mirrors this one (origin has two push URLs); sync code must skip Firebase when the path contains `/flightstuff/`.
