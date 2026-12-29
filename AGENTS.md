@@ -63,3 +63,5 @@ Never estimate, approximate, or invent values. If a number is in this tool, it h
 
 ## Backseat Pilot material is local only (2026-12-29)
 `cfi/` (CFI Binder) and `collin/cfii-oral.html` + `collin/cfii-oral-data.js` are built from purchased Backseat Pilot files. They are gitignored and live on this computer only. Never re-add or push them. Links to them carry `data-local-only` and hide themselves where the page is missing. The public `flightstuff` repo mirrors this one (origin has two push URLs); sync code must skip Firebase when the path contains `/flightstuff/`.
+
+ASA Prepware is local only too (2026-12-29): `fii-study-2.html` and `images/fii2/` are gitignored, never re-add or push them.
