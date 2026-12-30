@@ -23,7 +23,66 @@
     const armUnit = () => isTecnam() ? 'ft' : 'in';
     const momUnit = () => isTecnam() ? 'lb·ft' : 'lb·in';
     const math = lines => `<div class="wbx-math">${lines.filter(Boolean).map(esc).join('\n')}</div>`;
-    const src = t => `<div class="wbx-src">Source: ${esc(t)}</div>`;
+    /* ---- AFM page links (P2006T): page label -> scan in poh/ (pages of AFM Doc. 2006/044, exported 2026-12-30) ---- */
+    const AFM_PAGES = {
+        '2-20': ['p2006t-afm-2-20', 'AFM p. 2-20: fuel'],
+        '6-5': ['p2006t-afm-6-5', 'AFM p. 6-5: weighing record and % MAC'],
+        '6-7': ['p2006t-afm-6-7', 'AFM p. 6-7: weight and balance procedure'],
+        '6-8': ['p2006t-afm-6-8', 'AFM p. 6-8: weight and C.G. form'],
+        '6-9': ['p2006t-afm-6-9', 'AFM p. 6-9: worked example'],
+        'limits': ['p2006t-cg', 'AFM Section 2: weight and C.G. limits']
+    };
+    const PAGE_RE = /\b(2-20|6-5|6-7|6-8|6-9)\b/g;
+    const linkify = h => isTecnam() ? h.replace(PAGE_RE, '<a href="#" class="wbx-pg" data-pg="$1" title="Open this AFM page">$1</a>') : h;
+    const src = t => `<div class="wbx-src">Source: ${linkify(esc(t))}</div>`;
+    /* pages a row's explanation cites, in the order cited */
+    function pagesOfRow(r) {
+        if (!isTecnam()) return [];
+        /* fixed list so the buttons are there before any numbers are entered; rows 9 and 11 are school-form figures with no AFM page */
+        const FIXED = { 1: ['6-5'], 2: ['6-8'], 3: ['6-8'], 4: ['6-8', 'limits'], 6: ['6-8', '6-5', 'limits'], 7: ['2-20', '6-8'], 8: ['6-8', 'limits'], 10: ['6-8', '6-5', 'limits'], 12: ['6-8', '6-5', 'limits'] };
+        const html = rowExplain(r), out = (FIXED[r] || []).slice();
+        (html.replace(/<[^>]+>/g, ' ').match(PAGE_RE) || []).forEach(k => { if (!out.includes(k)) out.push(k); });
+        return out;
+    }
+    function openAfmPages(keys, title) {
+        keys = keys.filter(k => AFM_PAGES[k]);
+        if (!keys.length) return;
+        let v = byId('pohViewer');
+        if (!v && typeof window.openPoh === 'function') { window.openPoh('cg'); v = byId('pohViewer'); }   // the calculator builds its viewer on first use
+        if (!v) { window.open('poh/' + AFM_PAGES[keys[0]][0] + '.jpg', '_blank'); return; }
+        v.querySelector('h3').textContent = title + ' — AFM page' + (keys.length > 1 ? 's' : '');
+        v.querySelector('.poh-work').innerHTML = p('Tecnam P2006T AFM, Doc. 2006/044. The calculator uses the numbers on ' + (keys.length > 1 ? 'these pages' : 'this page') + '.');
+        v.querySelector('.poh-pages').innerHTML = keys.map(k => `<figure><figcaption>${esc(AFM_PAGES[k][1])}</figcaption><img src="poh/${AFM_PAGES[k][0]}.jpg" alt="${esc(AFM_PAGES[k][1])}" loading="lazy"></figure>`).join('');
+        v.classList.add('open'); v.scrollTop = 0;
+        LOG('AFM pages opened:', keys.join(', '));
+    }
+    document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a.wbx-pg');
+        if (a) { e.preventDefault(); e.stopPropagation(); openAfmPages([a.dataset.pg], 'P2006T'); }
+    }, true);
+    /* small POH button in the top right corner of each row and input that has an AFM page */
+    const INPUT_ROWS = { weight: 1, arm: 1, moment: 1, myWeight: 2, myBag: 2, instructorWeight: 2, instructorBag: 2, rearSeats: 3, baggage1: 4, baggage2: 5, fuel: 7, time: 11, fuelBurn: 11 };
+    function pgButton(row) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'wbx-pgbtn'; b.textContent = 'POH'; b.dataset.row = row;
+        b.title = 'Open the AFM page for this'; b.setAttribute('aria-label', 'Open the AFM page for ' + ROW_NAMES[row]);
+        b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); openAfmPages(pagesOfRow(row), ROW_NAMES[row]); });
+        return b;
+    }
+    function addPageButtons() {
+        document.querySelectorAll('.data-table tbody tr').forEach((tr, i) => {
+            const td = tr.firstElementChild;   // the item name: the calculator rewrites the number cells, which would wipe the button
+            if (td && !td.querySelector('.wbx-pgbtn')) { td.classList.add('wbx-pgcell'); td.appendChild(pgButton(i + 1)); }
+        });
+        Object.keys(INPUT_ROWS).forEach(id => {
+            const g = byId(id) && byId(id).closest('.input-group');
+            if (g && !g.querySelector('.wbx-pgbtn')) { g.classList.add('wbx-pgcell'); g.appendChild(pgButton(INPUT_ROWS[id])); }
+        });
+        syncPageButtons();
+    }
+    function syncPageButtons() {
+        document.querySelectorAll('.wbx-pgbtn').forEach(b => { b.style.display = pagesOfRow(+b.dataset.row).length ? '' : 'none'; });
+    }
     const p = t => `<p>${t}</p>`;
 
     /* ---- P2006T sources (AFM Doc. 2006/044; pages checked against the PDF 2026-12-30) ---- */
@@ -383,8 +442,10 @@
         }, 120);
     }
     document.addEventListener('input', refreshOpen); document.addEventListener('change', refreshOpen);
+    document.addEventListener('change', () => setTimeout(addPageButtons, 60));
+    document.addEventListener('input', () => setTimeout(addPageButtons, 60));
 
-    function init() { wireRows(); addHint(); }
+    function init() { wireRows(); addHint(); addPageButtons(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-    window.__wbExplain = { rowExplain, interpHTML, openSheet, showPop, hidePop };   // debug hook
+    window.__wbExplain = { rowExplain, interpHTML, openSheet, showPop, hidePop, pagesOfRow, openAfmPages };   // debug hook
 })();

@@ -1465,6 +1465,12 @@
 
         /* POH / AFM source viewer: the page behind each table-based number */
         .poh-btn { margin-left: 6px; padding: 1px 6px; font: 600 9px var(--fb-mono); letter-spacing: 1px; color: var(--fb-accent); background: transparent; border: 1px solid color-mix(in srgb, var(--fb-accent) 45%, transparent); border-radius: 4px; cursor: pointer; vertical-align: middle; }
+        /* AFM page buttons and links added by wb-explain.js */
+        .wbx-pgcell { position: relative; }
+        .wbx-pgbtn { position: absolute; top: 2px; right: 2px; padding: 0 4px; font: 600 8px/13px var(--fb-mono); letter-spacing: .8px; color: var(--fb-accent); background: var(--fb-panel, #1f201f); border: 1px solid color-mix(in srgb, var(--fb-accent) 45%, transparent); border-radius: 3px; cursor: pointer; opacity: .75; z-index: 1; }
+        .wbx-pgbtn:hover, .wbx-pgbtn:focus-visible { opacity: 1; background: color-mix(in srgb, var(--fb-accent) 18%, var(--fb-panel, #1f201f)); }
+        a.wbx-pg { color: var(--fb-accent); text-decoration: underline; cursor: pointer; }
+        @media (max-width: 768px) { .wbx-pgbtn { font-size: 9px; line-height: 16px; padding: 0 5px; } }
         .poh-btn:hover { background: color-mix(in srgb, var(--fb-accent) 15%, transparent); }
         #pohViewer { position: fixed; inset: 0; z-index: 10000; background: rgba(10,10,9,.82); display: none; overflow: auto; padding: max(16px, env(safe-area-inset-top)) 12px 24px; }
         #pohViewer.open { display: block; }
