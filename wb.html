@@ -1477,6 +1477,56 @@
         #pohViewer figcaption { font-size: 11px; color: var(--fb-dim); margin: 0 0 6px; }
         #pohViewer img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
 
+        /* ---------- wb-explain.js: row pop-ups, worked math, interpolation view ---------- */
+        #wbxHint { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: var(--fb-fs-sm); color: var(--fb-dim); }
+        .wbx-btn { flex: none; padding: 3px 10px; font: 600 var(--fb-fs-xs) var(--fb-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--fb-accent); background: transparent; border: 1px solid var(--fb-accent); border-radius: var(--fb-radius-sm); cursor: pointer; }
+        .wbx-btn:hover { background: color-mix(in srgb, var(--fb-accent) 15%, transparent); }
+        .data-table tbody tr.wbx-row { cursor: help; }
+        .data-table tbody tr.wbx-row:hover td, .data-table tbody tr.wbx-on td { background-color: color-mix(in srgb, var(--fb-accent) 10%, transparent); }
+        #wbxPop { position: fixed; z-index: 9990; width: 400px; max-width: calc(100vw - 16px); max-height: min(78vh, 640px); overflow: auto; display: none; background: var(--fb-panel); border: 1px solid var(--fb-border); border-radius: var(--fb-radius); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+        #wbxPop.open { display: block; }
+        #wbxPop.pinned { border-color: var(--fb-accent); }
+        #wbxPop .wbx-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px var(--fb-pad); background: var(--fb-panel); border-bottom: 1px solid var(--fb-line); }
+        #wbxPop .wbx-title { font-size: var(--fb-fs-sm); letter-spacing: 1.5px; text-transform: uppercase; color: var(--fb-accent); font-weight: 500; }
+        #wbxPop .wbx-x { display: none; padding: 2px 8px; font: 600 var(--fb-fs-xs) var(--fb-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--fb-dim); background: transparent; border: 1px solid var(--fb-border); border-radius: var(--fb-radius-sm); cursor: pointer; }
+        #wbxPop.pinned .wbx-x { display: block; }
+        #wbxPop .wbx-body { padding: 10px var(--fb-pad) var(--fb-pad); }
+        .wbx { font: var(--fb-fs-sm)/1.5 var(--fb-font); color: var(--fb-text); white-space: normal; }
+        .wbx p { margin: 6px 0; }
+        .wbx b { color: var(--fb-bright); font-weight: 600; }
+        .wbx .wbx-dim { color: var(--fb-dim); }
+        .wbx .wbx-math { font: var(--fb-fs-sm)/1.55 var(--fb-mono); color: var(--fb-bright); background: var(--fb-cell); border: 1px solid var(--fb-line); border-radius: var(--fb-radius-sm); padding: 7px 10px; margin: 7px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .wbx .wbx-src { font-size: var(--fb-fs-xs); color: var(--fb-dim); margin: 6px 0 2px; letter-spacing: .2px; }
+        .wbx .wbx-verdict { margin: 7px 0; padding: 5px 10px; border-radius: var(--fb-radius-sm); border-left: 3px solid var(--fb-ok); background: color-mix(in srgb, var(--fb-ok) 12%, transparent); color: var(--fb-bright); }
+        .wbx .wbx-verdict.bad { border-left-color: var(--fb-bad); background: color-mix(in srgb, var(--fb-bad) 16%, transparent); }
+        .wbx .wbx-cond { margin: 0 0 6px; color: var(--fb-text); }
+        .wbx .wbx-tcap { margin: 10px 0 4px; font-size: var(--fb-fs-xs); letter-spacing: 1.2px; text-transform: uppercase; color: var(--fb-accent); }
+        .wbx .wbx-scroll { overflow-x: auto; }
+        .wbx table.wbx-tbl { width: 100%; border-collapse: collapse; margin: 6px 0; font: var(--fb-fs-sm) var(--fb-mono); }
+        .wbx table.wbx-tbl th, .wbx table.wbx-tbl td { border: 1px solid var(--fb-line); padding: 3px 8px; text-align: right; color: var(--fb-text); background: transparent; }
+        .wbx table.wbx-tbl th { color: var(--fb-dim); font-weight: 500; }
+        .wbx table.wbx-tbl td:first-child, .wbx table.wbx-tbl th:first-child { text-align: left; }
+        .wbx table.wbx-perf th.hl { color: var(--fb-accent); }
+        .wbx table.wbx-perf td.hl { background: color-mix(in srgb, var(--fb-accent) 28%, transparent); color: var(--fb-bright); font-weight: 600; outline: 1px solid var(--fb-accent); outline-offset: -1px; }
+        .wbx .wbx-sec { margin: 0 0 12px; padding: 0 0 10px; border-bottom: 1px solid var(--fb-line); }
+        .wbx details.wbx-sec > summary { cursor: pointer; color: var(--fb-accent); font-size: var(--fb-fs-sm); letter-spacing: .5px; padding: 4px 0; }
+        .wbx .wbx-sec h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: var(--fb-fs-md); font-weight: 500; color: var(--fb-bright); }
+        .wbx .wbx-sec h4 span { flex: none; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; display: grid; place-items: center; font: 600 var(--fb-fs-xs) var(--fb-mono); background: var(--fb-accent); color: var(--fb-on-accent); }
+        #wbxSheet { position: fixed; inset: 0; z-index: 10000; background: rgba(10,10,9,.82); display: none; overflow: auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
+        #wbxSheet.open { display: block; }
+        #wbxSheet .wbx-inner { max-width: 760px; margin: 0 auto; }
+        #wbxSheet .wbx-top { position: sticky; top: 0; display: flex; align-items: center; gap: 10px; padding: 10px 0; background: rgba(10,10,9,.92); z-index: 1; }
+        #wbxSheet .wbx-top .btn { width: auto; flex: none; margin: 0; }
+        #wbxSheet .wbx-top h3 { flex: 1; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fb-bright); font-weight: 500; }
+        #wbxSheet .wbx-body { background: var(--fb-panel); border: 1px solid var(--fb-line); border-radius: var(--fb-radius); padding: var(--fb-pad); font-size: var(--fb-fs-md); }
+        #wbxSheet .wbx .wbx-math, #wbxSheet .wbx table.wbx-tbl { font-size: 13px; }
+        #pohViewer .poh-work.wbx { font: var(--fb-fs-md)/1.5 var(--fb-font); white-space: normal; }
+        @media (max-width: 768px) {
+            #wbxPop { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-width: none; max-height: 62vh; border-radius: var(--fb-radius) var(--fb-radius) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+            #wbxPop .wbx-x { display: block; }
+            #wbxHint { flex-wrap: wrap; }
+        }
+
         /* ── Fields & readouts (same look as the E6B) ──
            Entry fields are wells pressed into the panel; results — clocks, limits, METAR,
            V-speeds — are flat glass lit by the page's one lamp (theme --fb-glare, placed per element by
@@ -3352,6 +3402,8 @@
         // one-engine ROC (fpm) at VYSE by weight (lb). Keyed by MTOW configuration (kg): 1180 basic,
         // 1230 = MOD2006/015 (A19/G10/G19), 1290 = MOD2006/416 (G29). 1080/930 kg take-off tables use the
         // A19 print (the basic AFM repeats the 4000 ft row at 3000 ft over 50 ft).
+        // 1230 kg take-off (all three weights) and 1230 kg landing are the feet printed in Supplement G19 pp. S5-7..S5-9 / S5-19
+        // (checked cell by cell 2026-12-30); G19 has the same 3000 ft misprint, so that row stays as A19 prints it.
         const P2006T_PERF = {
             '1180': {
                 to: {
@@ -3388,19 +3440,19 @@
             '1230': {
                 to: {
                     2712: { pa: [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],
-                        gr: [[679,863,1076,1316],[758,965,1201,1467],[846,1076,1342,1640],[948,1204,1499,1834],[1060,1348,1677,2051],[1188,1509,1877,2297],[1329,1690,2106,2576],[1493,1896,2362,2887],[1677,2133,2654,3245],[1887,2395,2982,3648],[2123,2697,3356,4108]],
-                        ob: [[889,1132,1408,1723],[994,1263,1572,1923],[1109,1411,1755,2146],[1240,1575,1962,2398],[1388,1762,2195,2684],[1552,1975,2457,3005],[1742,2215,2756,3370],[1952,2484,3091,3780],[2195,2789,3475,4249],[2467,3137,3904,4777],[2779,3530,4397,5374]] },
+                        gr: [[679,863,1076,1315],[758,964,1200,1466],[846,1076,1342,1640],[948,1204,1499,1834],[1059,1348,1676,2050],[1187,1509,1876,2296],[1328,1689,2106,2575],[1492,1896,2362,2886],[1676,2132,2654,3244],[1886,2394,2982,3647],[2122,2696,3355,4107]],
+                        ob: [[889,1132,1407,1722],[994,1263,1571,1922],[1109,1410,1755,2145],[1240,1574,1961,2398],[1387,1761,2194,2683],[1551,1975,2457,3004],[1742,2214,2755,3369],[1952,2483,3090,3779],[2194,2788,3474,4248],[2467,3136,3903,4776],[2778,3529,4395,5373]] },
                     2381: { pa: [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],
-                        gr: [[486,617,768,938],[541,689,856,1047],[604,768,955,1168],[676,860,1070,1306],[755,961,1194,1463],[846,1076,1339,1637],[948,1207,1499,1834],[1063,1352,1683,2060],[1194,1519,1893,2313],[1345,1709,2126,2602],[1513,1923,2395,2930]],
-                        ob: [[633,807,1004,1227],[709,899,1119,1371],[791,1004,1250,1529],[883,1122,1398,1709],[988,1257,1565,1913],[1109,1408,1752,2142],[1240,1578,1965,2402],[1394,1772,2205,2697],[1565,1988,2477,3028],[1759,2238,2786,3406],[1982,2517,3133,3832]] },
+                        gr: [[485,617,768,938],[541,689,856,1046],[604,768,954,1168],[676,859,1069,1305],[754,961,1194,1463],[846,1076,1338,1637],[948,1207,1499,1834],[1063,1351,1683,2060],[1194,1519,1893,2312],[1345,1709,2125,2601],[1512,1922,2394,2929]],
+                        ob: [[633,807,1004,1227],[708,899,1118,1371],[790,1004,1250,1528],[883,1122,1398,1709],[987,1256,1565,1912],[1109,1407,1752,2142],[1240,1578,1965,2401],[1394,1771,2204,2696],[1565,1988,2476,3027],[1758,2237,2785,3405],[1981,2516,3132,3831]] },
                     2050: { pa: [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],
-                        gr: [[328,417,518,637],[367,466,581,709],[410,522,646,794],[459,581,725,886],[512,650,810,991],[574,728,909,1109],[643,817,1017,1243],[722,919,1142,1398],[810,1030,1283,1568],[912,1158,1444,1765],[1027,1303,1624,1985]],
-                        ob: [[430,548,679,833],[479,610,758,929],[535,682,846,1037],[600,761,948,1158],[669,853,1060,1296],[751,955,1188,1453],[843,1070,1332,1627],[945,1201,1493,1828],[1060,1348,1680,2054],[1194,1516,1887,2310],[1342,1706,2126,2599]] },
+                        gr: [[328,417,518,636],[367,466,581,708],[410,522,646,794],[459,581,725,886],[512,649,810,991],[574,728,909,1109],[643,817,1017,1243],[722,918,1141,1397],[810,1030,1282,1568],[912,1158,1443,1765],[1027,1302,1624,1984]],
+                        ob: [[430,548,679,833],[479,610,758,928],[535,682,846,1036],[600,761,948,1158],[669,853,1059,1296],[751,954,1187,1453],[843,1069,1332,1627],[945,1200,1492,1827],[1059,1348,1679,2053],[1194,1515,1886,2309],[1342,1706,2125,2598]] },
                 },
                 ldg: {
                     2712: { pa: [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],
-                        gr: [[653,719,784,850],[676,745,814,883],[702,774,843,915],[728,801,876,948],[755,833,909,984],[784,863,942,1020],[814,896,978,1060],[846,932,1017,1102],[879,968,1056,1145],[912,1004,1096,1188],[948,1043,1142,1237]],
-                        ob: [[1011,1096,1178,1260],[1043,1129,1214,1299],[1076,1165,1253,1339],[1142,1237,1332,1424],[1142,1237,1332,1424],[1178,1276,1375,1470],[1217,1319,1417,1519],[1253,1362,1463,1568],[1296,1404,1513,1621],[1339,1450,1562,1673],[1381,1499,1614,1729]] },
+                        gr: [[653,718,784,850],[676,745,813,882],[702,774,843,915],[728,800,876,948],[754,833,909,984],[784,863,941,1020],[813,895,977,1059],[846,932,1017,1102],[879,968,1056,1145],[912,1004,1096,1187],[948,1043,1141,1237]],
+                        ob: [[1010,1096,1178,1260],[1043,1128,1214,1299],[1076,1164,1253,1338],[1141,1237,1332,1424],[1141,1237,1332,1424],[1178,1276,1374,1469],[1217,1319,1417,1519],[1253,1361,1463,1568],[1296,1404,1512,1620],[1338,1450,1561,1673],[1381,1499,1614,1729]] },
                     2381: { pa: [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],
                         gr: [[574,630,689,745],[594,653,715,774],[617,679,741,804],[640,705,768,833],[663,731,797,863],[689,758,827,895],[715,787,859,932],[741,817,892,968],[771,850,928,1004],[800,882,964,1043],[833,918,1000,1086]],
                         ob: [[889,961,1033,1105],[915,991,1066,1141],[945,1020,1099,1174],[1004,1086,1168,1250],[1004,1086,1168,1250],[1033,1122,1207,1292],[1066,1158,1246,1332],[1102,1194,1286,1378],[1138,1233,1328,1424],[1174,1273,1371,1469],[1214,1315,1417,1519]] },
@@ -7627,6 +7679,7 @@ function updateFormFieldsFromWeather(weatherData) {
 <!-- Cross-device flight sync (Recent Flights) -->
 <script src="wbsync.js"></script>
 <script src="e6b.js"></script>
+<script src="wb-explain.js"></script>
 <script>
 /* Embedded E6B: load it the first time its column becomes visible (desktop toggle or the mobile
    E6B view), starting on this page's airport; later airport changes are passed in. */
