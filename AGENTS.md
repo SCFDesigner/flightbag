@@ -67,3 +67,5 @@ Never estimate, approximate, or invent values. If a number is in this tool, it h
 ASA Prepware is local only too (2026-12-29): `fii-study-2.html` and `images/fii2/` are gitignored, never re-add or push them.
 
 Sheppard Air is local only too (2026-12-29): `written-exams.html` and `images/fii/` are gitignored, never re-add or push them.
+
+`cfii-stage1-drill.html` (school stage test questions) is local only too (2026-12-29): gitignored, never re-add or push it.
